@@ -1,5 +1,5 @@
-var C='aw-v13',F=['./','index.html','rulebook.html','sheet.html','sheet.js','gm.html','gm.js','gm2.js','loot.js','loot-modern.js','enemies.js','data.js','manifest.webmanifest','icon-192.png','icon-512.png'];
-self.addEventListener('install',function(e){e.waitUntil(caches.open(C).then(function(c){return c.addAll(F)}).then(function(){return self.skipWaiting()}))});
+var C='aw-v941',F=['./','index.html','rulebook.html','sheet.html','sheet.js','gm.html','gm.js','gm2.js','extra2.js','loot.js','loot-modern.js','enemies.js','data.js','aw-visuals.css','manifest.webmanifest','icon-192.png','icon-512.png','bg-frame.jpg','bg-leather.jpg','aw-ui.js','aw-display.woff'];
+self.addEventListener('install',function(e){e.waitUntil(caches.open(C).then(function(c){return c.addAll(F.map(function(u){return new Request(u,{cache:'reload'})}))}).then(function(){return self.skipWaiting()}))});
 self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(k){return Promise.all(k.filter(function(x){return x!==C}).map(function(x){return caches.delete(x)}))}).then(function(){return self.clients.claim()}))});
 self.addEventListener('fetch',function(e){if(e.request.method!=='GET')return;
-e.respondWith(fetch(e.request).then(function(r){var c2=r.clone();caches.open(C).then(function(c){c.put(e.request,c2)});return r}).catch(function(){return caches.match(e.request).then(function(m){return m||caches.match('index.html')})}))});
+e.respondWith(fetch(e.request,{cache:'no-store'}).then(function(r){var c2=r.clone();caches.open(C).then(function(c){c.put(e.request,c2)});return r}).catch(function(){return caches.match(e.request,{ignoreSearch:true}).then(function(m){return m||caches.match('index.html')})}))});
