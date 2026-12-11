@@ -458,6 +458,12 @@ window.AWLOOT.mod={
   ],
   "5-6": [
    {
+    "c": "Utility",
+    "n": "Isotope cell",
+    "e": "Very rare overchannel fuel. Burn one to push a modified item 1 Rank higher for one combat.",
+    "v": ""
+   },
+   {
     "c": "Weapon",
     "n": "Heavy pistol",
     "e": "Medium Ranged, Piercing, Reload, 2 zones. 6 damage",
@@ -693,6 +699,12 @@ window.AWLOOT.mod={
    }
   ],
   "7+": [
+   {
+    "c": "Utility",
+    "n": "Isotope cell",
+    "e": "Very rare overchannel fuel. Burn one to push a modified item 1 Rank higher for one combat.",
+    "v": ""
+   },
    {
     "c": "Weapon",
     "n": "Sniper rifle",
